@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>My Love 💖</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Pacifico&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+            /* DEEP ROMANTIC PINK-RED GRADIENT */
+            background: linear-gradient(135deg, #ff0844 0%, #ffb199 100%);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        /* --- Floating Hearts Background Container --- */
+        #hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.4);
+            animation: floatUp linear infinite;
+            font-size: 20px;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- Header Section --- */
+        header {
+            text-align: center;
+            padding-top: 100px; /* Space for top-left button */
+            padding-bottom: 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 4.5rem;
+            margin: 0;
+            line-height: 1.1;
+            /* Shimmering Dynamic Text Effect */
+            background: linear-gradient(45deg, #ff00cc, #333399, #ff00cc, #ffffff);
+            background-size: 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 5s infinite linear;
+            text-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        /* Typewriter Cursor Effect */
+        #message {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            min-height: 1.5em;
+            margin-top: 20px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        /* --- Layout --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .gallery {
+            display: grid;
+            /* 2 Columns for the scroll effect */
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .gallery { grid-template-columns: 1fr; }
+            h1 { font-size: 3rem; }
+            header { padding-top: 140px; }
+        }
+
+        /* --- Card Style with Scroll Animation --- */
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 15px 35px 15px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            
+            /* Initial State for Scroll Reveal */
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        /* Class added by JS when scrolled into view */
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card:hover {
+            transform: scale(1.03) rotate(-1deg) !important;
+            box-shadow: 0 30px 60px rgba(255, 0, 85, 0.4);
+            z-index: 10;
+        }
+
+        .card img, .card video {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+        }
+
+        /* --- Appraisal Text --- */
+        .caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #d6336c; /* Hot Pink */
+            margin-top: 15px;
+            text-align: center;
+            line-height: 1.1;
+        }
+
+        /* --- Video Finale --- */
+        .video-finale {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            margin-bottom: 100px;
+        }
+
+        .video-card {
+            max-width: 600px;
+            width: 100%;
+            border: 4px solid white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+        }
+
+        /* --- Music Button (Top Left) --- */
+        #music-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: linear-gradient(45deg, #ff0055, #ff5500);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 0, 85, 0.6);
+            animation: beat 1.5s infinite;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #music-btn:hover { transform: scale(1.1); }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.1); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            60% { transform: scale(1); }
+        }
+
+        /* --- Arrow Indicator (Pointing UP) --- */
+        .arrow-indicator {
+            position: fixed;
+            top: 75px; /* Below the button */
+            left: 20px; /* Aligned with button */
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .arrow-icon {
+            font-size: 30px;
+            color: #fff;
+            text-shadow: 0 0 10px #ff0055;
+            animation: bounceUp 1s infinite alternate;
+        }
+
+        .arrow-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            margin-top: 5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        @keyframes bounceUp {
+            from { transform: translateY(10px); opacity: 0.6; }
+            to { transform: translateY(-5px); opacity: 1; }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Falling Hearts Background -->
+<div id="hearts-bg"></div>
+
+<!-- Header -->
+<header>
+    <h1>Happy Birthday! 💖</h1>
+    <div id="message"></div>
+</header>
+
+<!-- Main Content -->
+<div class="container">
+    
+    <!-- 📸 Gallery Grid (2 Columns) -->
+    <div class="gallery">
+
+        {% for img in images %}
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/' + img) }}" alt="Memory">
+            <div class="caption"></div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- 🎬 Video Finale -->
+    <div class="video-finale">
+        <div class="card video-card visible"> <!-- 'visible' ensures it shows up -->
+            <video controls style="border-radius:0;">
+                <source src="{{ url_for('static', filename='images/video1.mp4') }}">
+            </video>
+            <div class="caption"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- 🎵 Music -->
+<audio id="bg-music" loop>
+    <source src="{{ url_for('static', filename='music/song.mp3') }}">
+</audio>
+
+<script>
+    // --- 1. Falling Hearts Background ---
+    const heartContainer = document.getElementById('hearts-bg');
+    const hearts = ['💖', '💕', '❤️', '💗', '💓'];
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('bg-heart');
+        heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+        
+        // Random position and size
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+        heart.style.animationDuration = (Math.random() * 3 + 4) + 's'; // 4-7s float time
+
+        heartContainer.appendChild(heart);
+
+        // Cleanup
+        setTimeout(() => {
+            heart.remove();
+        }, 7000);
+    }
+
+    // Create a heart every 300ms
+    setInterval(createHeart, 300);
+
+    // --- 2. Scroll Reveal Animation (Intersection Observer) ---
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    // Observe all cards
+    document.querySelectorAll('.card').forEach(card => {
+        observer.observe(card);
+    });
+
+    // --- 3. Appraisals ---
+    const appraisals = [
+        "You are my sunshine ☀️",
+        "The love of my life 💍",
+        "My heart beats for you 💓",
+        "Beautiful inside and out 🌸",
+        "My happy place 🏡",
+        "Forever grateful for you 🙏",
+        "Simply perfection ✨",
+        "My best friend 💑",
+        "The cutest smile 😊",
+        "You make me complete ❤️"
+    ];
+
+    function fillCaptions() {
+        const captions = document.querySelectorAll('.caption');
+        captions.forEach((caption, index) => {
+            const text = appraisals[index % appraisals.length];
+            caption.innerText = text;
+        });
+    }
+    fillCaptions();
+
+    // --- 4. Dynamic Text (Typewriter Effect) ---
+    const messages = [
+        "Welcome to your surprise! 🎁",
+        "Scroll down for memories... 👇",
+        "You mean everything to me 💖",
+        "I love you endlessly! 💕"
+    ];
+
+    let msgIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const msgElement = document.getElementById('message');
+
+    function typeWriter() {
+        const currentMsg = messages[msgIndex];
+        
+        if (isDeleting) {
+            msgElement.innerText = currentMsg.substring(0, charIndex - 1);
+            charIndex--;
+        } else {
+            msgElement.innerText = currentMsg.substring(0, charIndex + 1);
+            charIndex++;
+        }
+
+        let typeSpeed = isDeleting ? 50 : 100;
+
+        if (!isDeleting && charIndex === currentMsg.length) {
+            // Finished typing, pause before deleting
+            typeSpeed = 2000;
+            isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+            // Finished deleting, move to next message
+            isDeleting = false;
+            msgIndex = (msgIndex + 1) % messages.length;
+            typeSpeed = 500;
+        }
+
+        setTimeout(typeWriter, typeSpeed);
+    }
+    // Start typewriter
+    typeWriter();
+
+
+    // --- 5. Music Logic (Button Left, Arrow Up) ---
+    const audio = document.getElementById("bg-music");
+
+    audio.addEventListener("loadedmetadata", () => {
+        audio.currentTime = 7;
+    });
+
+    window.addEventListener("load", () => {
+        const startMusic = () => {
+            audio.currentTime = 7;
+            audio.volume = 0;
+            audio.play();
+
+            let vol = 0;
+            const fade = setInterval(() => {
+                if (vol < 0.8) {
+                    vol += 0.05;
+                    audio.volume = vol;
+                } else {
+                    clearInterval(fade);
+                }
+            }, 200);
+        };
+
+        const playPromise = audio.play();
+
+        if (playPromise !== undefined) {
+            playPromise
+                .then(() => {
+                    startMusic();
+                })
+                .catch(() => {
+                    // Create Button (Left Side)
+                    const btn = document.createElement("button");
+                    btn.id = "music-btn";
+                    btn.innerHTML = "🎵 Play Music";
+                    
+                    // Create Arrow (Below button, pointing UP)
+                    const arrow = document.createElement("div");
+                    arrow.className = "arrow-indicator";
+                    arrow.innerHTML = `
+                        <div class="arrow-icon">👆</div>
+                        <div class="arrow-text">Tap Here!</div>
+                    `;
+
+                    btn.onclick = () => {
+                        startMusic();
+                        btn.remove();
+                        arrow.remove();
+                    };
+
+                    document.body.appendChild(btn);
+                    document.body.appendChild(arrow);
+                });
+        }
+    });
+
+</script>
+</body>
+</html>
