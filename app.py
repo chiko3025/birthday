@@ -6,9 +6,13 @@ import os
 app = Flask(__name__)
 app.secret_key = "supersecretkey"
 
-# ---------- DATABASE ----------
+# ---------- DATABASE PATH (FIXED FOR RENDER) ----------
+BASE_DIR = os.getcwd()
+DB_PATH = os.path.join(BASE_DIR, "users.db")
+
+# ---------- INIT DATABASE ----------
 def init_db():
-    conn = sqlite3.connect("users.db")
+    conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
 
     c.execute('''
@@ -19,6 +23,7 @@ def init_db():
         )
     ''')
 
+    # default user
     try:
         c.execute("INSERT INTO users (username, password) VALUES (?, ?)", ("arnik", "3025"))
     except:
@@ -27,13 +32,17 @@ def init_db():
     conn.commit()
     conn.close()
 
+# ✅ IMPORTANT
 init_db()
 
 # ---------- TIMER ----------
 def is_unlocked():
-    return True   # 🔥 FOR TESTING (change later)
+    unlock_time = datetime(2026, 3, 30, 0, 0)
+    return datetime.now() >= unlock_time
+
 
 # ---------- ROUTES ----------
+
 @app.route('/')
 def home():
     if 'user' in session:
@@ -44,13 +53,14 @@ def home():
     return redirect('/login')
 
 
+# ---------- LOGIN ----------
 @app.route('/login', methods=['GET','POST'])
 def login():
     if request.method == 'POST':
         username = request.form['username'].strip()
         password = request.form['password'].strip()
 
-        conn = sqlite3.connect("users.db")
+        conn = sqlite3.connect(DB_PATH)
         c = conn.cursor()
         c.execute("SELECT * FROM users WHERE username=? AND password=?", (username, password))
         user = c.fetchone()
@@ -65,6 +75,7 @@ def login():
     return render_template("login.html")
 
 
+# ---------- LOCKED ----------
 @app.route('/locked')
 def locked():
     if 'user' not in session:
@@ -72,25 +83,38 @@ def locked():
     return render_template("locked.html")
 
 
-# 🔥 AUTO IMAGE LOADER
+# ---------- SURPRISE ----------
 @app.route('/surprise')
 def surprise():
     if 'user' not in session:
         return redirect('/login')
 
-    image_folder = 'static/images'
-    images = [f for f in os.listdir(image_folder)
-              if f.lower().endswith(('.jpg', '.jpeg', '.png'))]
+    # 🔥 AUTO LOAD IMAGES
+    image_folder = os.path.join(BASE_DIR, 'static/images')
+
+    try:
+        images = [f for f in os.listdir(image_folder)
+                  if f.lower().endswith(('.jpg', '.jpeg', '.png'))]
+    except:
+        images = []
 
     return render_template("surprise.html", images=images)
 
 
+# ---------- LOGOUT ----------
 @app.route('/logout')
 def logout():
     session.clear()
     return redirect('/login')
 
 
+# ---------- ERROR DEBUG (OPTIONAL) ----------
+import traceback
+@app.errorhandler(500)
+def internal_error(e):
+    return f"<pre>{traceback.format_exc()}</pre>"
 
+
+# ---------- RUN ----------
 if __name__ == "__main__":
     app.run()

@@ -1,210 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coming Soon 💫</title>
-    <!-- Importing fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Pacifico&display=swap" rel="stylesheet">
-    <style>
-        /* --- CSS Reset & Base Styles --- */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Nunito', sans-serif;
-            /* Deep, romantic night gradient */
-            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            position: relative;
-            color: white;
-        }
-
-        /* --- Background Starry Animation Container --- */
-        #stars-container {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        /* --- Main Card (Glassmorphism) --- */
-        .card {
-            position: relative;
-            z-index: 10;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 30px;
-            padding: 50px 30px;
-            width: 90%;
-            max-width: 500px;
-            text-align: center;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-            animation: floatCard 4s ease-in-out infinite;
-        }
-
-        @keyframes floatCard {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
-        }
-
-        h1 {
-            font-family: 'Pacifico', cursive;
-            font-size: 2.2rem;
-            margin-bottom: 30px;
-            text-shadow: 0 0 10px rgba(255, 105, 180, 0.7);
-            line-height: 1.4;
-        }
-
-        /* --- Timer Styles --- */
-        #timer {
-            font-family: 'Nunito', sans-serif;
-            font-weight: 900;
-            font-size: 3rem;
-            /* Monospace numbers prevent jitter when seconds change */
-            font-variant-numeric: tabular-nums; 
-            color: #fff;
-            text-shadow: 0 0 20px rgba(100, 200, 255, 0.8), 0 0 40px rgba(100, 200, 255, 0.4);
-            margin-bottom: 40px;
-            padding: 20px;
-            background: rgba(0, 0, 0, 0.2);
-            border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            letter-spacing: 2px;
-            animation: pulse 2s infinite ease-in-out;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); text-shadow: 0 0 20px rgba(100, 200, 255, 0.8); }
-            50% { transform: scale(1.02); text-shadow: 0 0 30px rgba(255, 105, 180, 0.9); }
-            100% { transform: scale(1); text-shadow: 0 0 20px rgba(100, 200, 255, 0.8); }
-        }
-
-        /* --- Logout Link Styles --- */
-        a {
-            display: inline-block;
-            text-decoration: none;
-            color: rgba(255, 255, 255, 0.8);
-            font-weight: 700;
-            padding: 12px 30px;
-            border-radius: 50px;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            transition: all 0.3s ease;
-            font-size: 1rem;
-            background: rgba(0,0,0,0.2);
-        }
-
-        a:hover {
-            background: rgba(255, 255, 255, 0.2);
-            color: #fff;
-            border-color: #fff;
-            transform: translateY(-2px);
-            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
-        }
-
-        /* --- Star Animation --- */
-        .star {
-            position: absolute;
-            background: white;
-            border-radius: 50%;
-            opacity: 0.8;
-            animation: twinkle var(--duration) infinite ease-in-out;
-        }
-
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.2; transform: scale(0.8); }
-            50% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 10px white; }
-        }
-
-        /* Mobile Adjustments */
-        @media (max-width: 600px) {
-            #timer { font-size: 2rem; }
-            h1 { font-size: 1.8rem; }
-        }
-    </style>
 </head>
-<body>
+<body style="text-align:center; margin-top:100px;">
 
-    <!-- Background Stars Container -->
-    <div id="stars-container"></div>
+<h1>Something Special is Waiting 💖</h1>
 
-    <div class="card">
-        <h1>Something Special is Waiting 💖</h1>
-        
-        <!-- Timer Element -->
-        <h2 id="timer"></h2>
+<h2 id="timer"></h2>
 
-        <!-- Logout Link -->
-        <a href="/logout">Logout</a>
-    </div>
+<a href="/logout">Logout</a>
 
-    <script>
-        // --- 1. Background Starry Sky Animation ---
-        const starContainer = document.getElementById('stars-container');
-        
-        function createStars() {
-            const starCount = 50; // Number of stars
-            for (let i = 0; i < starCount; i++) {
-                const star = document.createElement('div');
-                star.classList.add('star');
-                
-                // Random position
-                const x = Math.random() * 100;
-                const y = Math.random() * 100;
-                
-                // Random size
-                const size = Math.random() * 3 + 1 + 'px';
-                
-                // Random animation duration
-                const duration = Math.random() * 3 + 2 + 's';
-                const delay = Math.random() * 5 + 's';
+<script>
+const target = new Date("March 30, 2026 00:00:00").getTime();
 
-                star.style.left = x + '%';
-                star.style.top = y + '%';
-                star.style.width = size;
-                star.style.height = size;
-                star.style.setProperty('--duration', duration);
-                star.style.animationDelay = delay;
+setInterval(()=>{
+    const now = new Date().getTime();
+    const diff = target - now;
 
-                starContainer.appendChild(star);
-            }
-        }
-        createStars();
+    if(diff <= 0){
+        window.location.href = "/surprise";
+    }
 
-        // --- 2. YOUR ORIGINAL LOGIC (Untouched) ---
-        const target = new Date("March 30, 2026 00:00:00").getTime();
+    const h = Math.floor(diff/(1000*60*60));
+    const m = Math.floor((diff%(1000*60*60))/(1000*60));
+    const s = Math.floor((diff%(1000*60))/1000);
 
-        setInterval(()=>{
-            const now = new Date().getTime();
-            const diff = target - now;
+    document.getElementById("timer").innerHTML =
+        h + "h " + m + "m " + s + "s";
+},1000);
+</script>
 
-            if(diff <= 0){
-                window.location.href = "/surprise";
-            }
-
-            const h = Math.floor(diff/(1000*60*60));
-            const m = Math.floor((diff%(1000*60*60))/(1000*60));
-            const s = Math.floor((diff%(1000*60))/1000);
-
-            // Add leading zeros for better look (e.g., 05m instead of 5m) 
-            // This is a small visual upgrade that doesn't break logic
-            const pad = (num) => num < 10 ? '0' + num : num;
-
-            document.getElementById("timer").innerHTML =
-                pad(h) + "h " + pad(m) + "m " + pad(s) + "s";
-        },1000);
-    </script>
 </body>
 </html>
